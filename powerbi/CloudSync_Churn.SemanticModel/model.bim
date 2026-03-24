@@ -1,0 +1,512 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "dim_date",
+        "lineageTag": "lt-dim-date",
+        "dataCategory": "Time",
+        "columns": [
+          { "name": "date", "dataType": "dateTime", "sourceColumn": "date", "formatString": "yyyy-MM-dd", "isKey": true, "lineageTag": "lt-dd-date", "summarizeBy": "none", "annotations": [{ "name": "SummarizationSetBy", "value": "Automatic" }] },
+          { "name": "year", "dataType": "int64", "sourceColumn": "year", "lineageTag": "lt-dd-year", "summarizeBy": "none" },
+          { "name": "quarter", "dataType": "string", "sourceColumn": "quarter", "lineageTag": "lt-dd-quarter", "summarizeBy": "none" },
+          { "name": "year_quarter", "dataType": "string", "sourceColumn": "year_quarter", "lineageTag": "lt-dd-yq", "summarizeBy": "none" },
+          { "name": "month_num", "dataType": "int64", "sourceColumn": "month_num", "lineageTag": "lt-dd-mnum", "summarizeBy": "none" },
+          { "name": "month_name", "dataType": "string", "sourceColumn": "month_name", "lineageTag": "lt-dd-mname", "summarizeBy": "none", "sortByColumn": "month_sort" },
+          { "name": "month_short", "dataType": "string", "sourceColumn": "month_short", "lineageTag": "lt-dd-mshort", "summarizeBy": "none", "sortByColumn": "month_sort" },
+          { "name": "year_month", "dataType": "string", "sourceColumn": "year_month", "lineageTag": "lt-dd-ym", "summarizeBy": "none", "sortByColumn": "month_sort" },
+          { "name": "day_of_week", "dataType": "string", "sourceColumn": "day_of_week", "lineageTag": "lt-dd-dow", "summarizeBy": "none" },
+          { "name": "day_of_month", "dataType": "int64", "sourceColumn": "day_of_month", "lineageTag": "lt-dd-dom", "summarizeBy": "none" },
+          { "name": "is_weekend", "dataType": "int64", "sourceColumn": "is_weekend", "lineageTag": "lt-dd-wknd", "summarizeBy": "none" },
+          { "name": "month_sort", "dataType": "int64", "sourceColumn": "month_sort", "lineageTag": "lt-dd-msort", "isHidden": true, "summarizeBy": "none" }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\dim_date.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date\", type date}, {\"year\", Int64.Type}, {\"quarter\", type text}, {\"year_quarter\", type text}, {\"month_num\", Int64.Type}, {\"month_name\", type text}, {\"month_short\", type text}, {\"year_month\", type text}, {\"day_of_week\", type text}, {\"day_of_month\", Int64.Type}, {\"is_weekend\", Int64.Type}, {\"month_sort\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          { "name": "PBI_NavigationStepName", "value": "Navigation" }
+        ]
+      },
+      {
+        "name": "dim_customers",
+        "lineageTag": "lt-dim-cust",
+        "columns": [
+          { "name": "customer_id", "dataType": "int64", "sourceColumn": "customer_id", "isKey": true, "lineageTag": "lt-dc-id", "summarizeBy": "none" },
+          { "name": "company_name", "dataType": "string", "sourceColumn": "company_name", "lineageTag": "lt-dc-name", "summarizeBy": "none" },
+          { "name": "industry", "dataType": "string", "sourceColumn": "industry", "lineageTag": "lt-dc-ind", "summarizeBy": "none" },
+          { "name": "company_size", "dataType": "string", "sourceColumn": "company_size", "lineageTag": "lt-dc-size", "summarizeBy": "none" },
+          { "name": "signup_date", "dataType": "dateTime", "sourceColumn": "signup_date", "formatString": "yyyy-MM-dd", "lineageTag": "lt-dc-signup", "summarizeBy": "none" },
+          { "name": "region", "dataType": "string", "sourceColumn": "region", "lineageTag": "lt-dc-region", "summarizeBy": "none" },
+          { "name": "plan_tier", "dataType": "string", "sourceColumn": "plan_tier", "lineageTag": "lt-dc-plan", "summarizeBy": "none" },
+          { "name": "monthly_revenue", "dataType": "double", "sourceColumn": "monthly_revenue", "formatString": "$#,##0", "lineageTag": "lt-dc-rev", "summarizeBy": "sum" },
+          { "name": "subscription_status", "dataType": "string", "sourceColumn": "subscription_status", "lineageTag": "lt-dc-substatus", "summarizeBy": "none" },
+          { "name": "churn_reason", "dataType": "string", "sourceColumn": "churn_reason", "lineageTag": "lt-dc-reason", "summarizeBy": "none" },
+          { "name": "is_churned", "dataType": "int64", "sourceColumn": "is_churned", "lineageTag": "lt-dc-ischurned", "summarizeBy": "sum" },
+          { "name": "tenure_months", "dataType": "double", "sourceColumn": "tenure_months", "formatString": "0.0", "lineageTag": "lt-dc-tenure", "summarizeBy": "average" },
+          { "name": "churn_status", "dataType": "string", "sourceColumn": "churn_status", "lineageTag": "lt-dc-chstatus", "summarizeBy": "none" },
+          { "name": "revenue_tier", "dataType": "string", "sourceColumn": "revenue_tier", "lineageTag": "lt-dc-revtier", "summarizeBy": "none" },
+          { "name": "tenure_bucket", "dataType": "string", "sourceColumn": "tenure_bucket", "lineageTag": "lt-dc-tenbucket", "summarizeBy": "none" },
+          { "name": "signup_quarter", "dataType": "string", "sourceColumn": "signup_quarter", "lineageTag": "lt-dc-signupq", "summarizeBy": "none" }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\dim_customers.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"customer_id\", Int64.Type}, {\"company_name\", type text}, {\"industry\", type text}, {\"company_size\", type text}, {\"signup_date\", type date}, {\"region\", type text}, {\"plan_tier\", type text}, {\"monthly_revenue\", type number}, {\"subscription_status\", type text}, {\"churn_reason\", type text}, {\"is_churned\", Int64.Type}, {\"tenure_months\", type number}, {\"churn_status\", type text}, {\"revenue_tier\", type text}, {\"tenure_bucket\", type text}, {\"signup_quarter\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          { "name": "PBI_NavigationStepName", "value": "Navigation" }
+        ]
+      },
+      {
+        "name": "fact_activity",
+        "lineageTag": "lt-fact-activity",
+        "columns": [
+          { "name": "customer_id", "dataType": "int64", "sourceColumn": "customer_id", "lineageTag": "lt-fa-custid", "summarizeBy": "none" },
+          { "name": "month", "dataType": "dateTime", "sourceColumn": "month", "formatString": "yyyy-MM-dd", "lineageTag": "lt-fa-month", "summarizeBy": "none" },
+          { "name": "logins", "dataType": "int64", "sourceColumn": "logins", "lineageTag": "lt-fa-logins", "summarizeBy": "sum" },
+          { "name": "storage_used_gb", "dataType": "double", "sourceColumn": "storage_used_gb", "formatString": "0.0", "lineageTag": "lt-fa-storage", "summarizeBy": "average" },
+          { "name": "files_uploaded", "dataType": "int64", "sourceColumn": "files_uploaded", "lineageTag": "lt-fa-files", "summarizeBy": "sum" },
+          { "name": "api_calls", "dataType": "int64", "sourceColumn": "api_calls", "lineageTag": "lt-fa-api", "summarizeBy": "sum" },
+          { "name": "features_used", "dataType": "int64", "sourceColumn": "features_used", "lineageTag": "lt-fa-features", "summarizeBy": "average" },
+          { "name": "plan_tier", "dataType": "string", "sourceColumn": "plan_tier", "lineageTag": "lt-fa-plan", "summarizeBy": "none" },
+          { "name": "industry", "dataType": "string", "sourceColumn": "industry", "lineageTag": "lt-fa-ind", "summarizeBy": "none" },
+          { "name": "company_size", "dataType": "string", "sourceColumn": "company_size", "lineageTag": "lt-fa-size", "summarizeBy": "none" },
+          { "name": "churn_status", "dataType": "string", "sourceColumn": "churn_status", "lineageTag": "lt-fa-chstatus", "summarizeBy": "none" },
+          { "name": "monthly_revenue", "dataType": "double", "sourceColumn": "monthly_revenue", "formatString": "$#,##0", "lineageTag": "lt-fa-rev", "summarizeBy": "sum" },
+          { "name": "year_month", "dataType": "string", "sourceColumn": "year_month", "lineageTag": "lt-fa-ym", "summarizeBy": "none" },
+          { "name": "engagement_score", "dataType": "double", "sourceColumn": "engagement_score", "formatString": "0.0", "lineageTag": "lt-fa-engscore", "summarizeBy": "average" },
+          { "name": "engagement_level", "dataType": "string", "sourceColumn": "engagement_level", "lineageTag": "lt-fa-englevel", "summarizeBy": "none" }
+        ],
+        "partitions": [
+          {
+            "name": "fact_activity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\fact_activity.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"customer_id\", Int64.Type}, {\"month\", type date}, {\"logins\", Int64.Type}, {\"storage_used_gb\", type number}, {\"files_uploaded\", Int64.Type}, {\"api_calls\", Int64.Type}, {\"features_used\", Int64.Type}, {\"plan_tier\", type text}, {\"industry\", type text}, {\"company_size\", type text}, {\"churn_status\", type text}, {\"monthly_revenue\", type number}, {\"year_month\", type text}, {\"engagement_score\", type number}, {\"engagement_level\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          { "name": "PBI_NavigationStepName", "value": "Navigation" }
+        ]
+      },
+      {
+        "name": "fact_tickets",
+        "lineageTag": "lt-fact-tickets",
+        "columns": [
+          { "name": "ticket_id", "dataType": "int64", "sourceColumn": "ticket_id", "isKey": true, "lineageTag": "lt-ft-id", "summarizeBy": "none" },
+          { "name": "customer_id", "dataType": "int64", "sourceColumn": "customer_id", "lineageTag": "lt-ft-custid", "summarizeBy": "none" },
+          { "name": "created_date", "dataType": "dateTime", "sourceColumn": "created_date", "formatString": "yyyy-MM-dd", "lineageTag": "lt-ft-date", "summarizeBy": "none" },
+          { "name": "category", "dataType": "string", "sourceColumn": "category", "lineageTag": "lt-ft-cat", "summarizeBy": "none" },
+          { "name": "priority", "dataType": "string", "sourceColumn": "priority", "lineageTag": "lt-ft-pri", "summarizeBy": "none" },
+          { "name": "resolution_hours", "dataType": "double", "sourceColumn": "resolution_hours", "formatString": "0.0", "lineageTag": "lt-ft-reshrs", "summarizeBy": "average" },
+          { "name": "satisfaction_score", "dataType": "int64", "sourceColumn": "satisfaction_score", "lineageTag": "lt-ft-csat", "summarizeBy": "average" },
+          { "name": "plan_tier", "dataType": "string", "sourceColumn": "plan_tier", "lineageTag": "lt-ft-plan", "summarizeBy": "none" },
+          { "name": "industry", "dataType": "string", "sourceColumn": "industry", "lineageTag": "lt-ft-ind", "summarizeBy": "none" },
+          { "name": "company_size", "dataType": "string", "sourceColumn": "company_size", "lineageTag": "lt-ft-size", "summarizeBy": "none" },
+          { "name": "churn_status", "dataType": "string", "sourceColumn": "churn_status", "lineageTag": "lt-ft-chstatus", "summarizeBy": "none" },
+          { "name": "year_month", "dataType": "string", "sourceColumn": "year_month", "lineageTag": "lt-ft-ym", "summarizeBy": "none" },
+          { "name": "resolution_bucket", "dataType": "string", "sourceColumn": "resolution_bucket", "lineageTag": "lt-ft-resbucket", "summarizeBy": "none" },
+          { "name": "is_high_priority", "dataType": "int64", "sourceColumn": "is_high_priority", "lineageTag": "lt-ft-hipri", "summarizeBy": "sum" },
+          { "name": "sla_met", "dataType": "int64", "sourceColumn": "sla_met", "lineageTag": "lt-ft-sla", "summarizeBy": "sum" }
+        ],
+        "partitions": [
+          {
+            "name": "fact_tickets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\fact_tickets.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"ticket_id\", Int64.Type}, {\"customer_id\", Int64.Type}, {\"created_date\", type date}, {\"category\", type text}, {\"priority\", type text}, {\"resolution_hours\", type number}, {\"satisfaction_score\", Int64.Type}, {\"plan_tier\", type text}, {\"industry\", type text}, {\"company_size\", type text}, {\"churn_status\", type text}, {\"year_month\", type text}, {\"resolution_bucket\", type text}, {\"is_high_priority\", Int64.Type}, {\"sla_met\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          { "name": "PBI_NavigationStepName", "value": "Navigation" }
+        ]
+      },
+      {
+        "name": "summary_monthly_kpis",
+        "lineageTag": "lt-sum-monthly",
+        "columns": [
+          { "name": "year_month", "dataType": "string", "sourceColumn": "year_month", "lineageTag": "lt-sm-ym", "summarizeBy": "none" },
+          { "name": "active_customers", "dataType": "int64", "sourceColumn": "active_customers", "lineageTag": "lt-sm-active", "summarizeBy": "sum" },
+          { "name": "churned_customers", "dataType": "int64", "sourceColumn": "churned_customers", "lineageTag": "lt-sm-churned", "summarizeBy": "sum" },
+          { "name": "churned_mrr", "dataType": "double", "sourceColumn": "churned_mrr", "formatString": "$#,##0", "lineageTag": "lt-sm-cmrr", "summarizeBy": "sum" },
+          { "name": "new_customers", "dataType": "int64", "sourceColumn": "new_customers", "lineageTag": "lt-sm-new", "summarizeBy": "sum" },
+          { "name": "churn_rate_pct", "dataType": "double", "sourceColumn": "churn_rate_pct", "formatString": "0.00\"%\"", "lineageTag": "lt-sm-chrate", "summarizeBy": "average" },
+          { "name": "month_date", "dataType": "dateTime", "sourceColumn": "month_date", "formatString": "yyyy-MM-dd", "lineageTag": "lt-sm-mdate", "summarizeBy": "none" }
+        ],
+        "partitions": [
+          {
+            "name": "summary_monthly_kpis",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\summary_monthly_kpis.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"year_month\", type text}, {\"active_customers\", Int64.Type}, {\"churned_customers\", Int64.Type}, {\"churned_mrr\", type number}, {\"new_customers\", Int64.Type}, {\"churn_rate_pct\", type number}, {\"month_date\", type date}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "summary_segment_churn",
+        "lineageTag": "lt-sum-segment",
+        "columns": [
+          { "name": "plan_tier", "dataType": "string", "sourceColumn": "plan_tier", "lineageTag": "lt-ss-plan", "summarizeBy": "none" },
+          { "name": "company_size", "dataType": "string", "sourceColumn": "company_size", "lineageTag": "lt-ss-size", "summarizeBy": "none" },
+          { "name": "industry", "dataType": "string", "sourceColumn": "industry", "lineageTag": "lt-ss-ind", "summarizeBy": "none" },
+          { "name": "total_customers", "dataType": "int64", "sourceColumn": "total_customers", "lineageTag": "lt-ss-total", "summarizeBy": "sum" },
+          { "name": "churned", "dataType": "int64", "sourceColumn": "churned", "lineageTag": "lt-ss-churned", "summarizeBy": "sum" },
+          { "name": "retained", "dataType": "int64", "sourceColumn": "retained", "lineageTag": "lt-ss-retained", "summarizeBy": "sum" },
+          { "name": "churn_rate", "dataType": "double", "sourceColumn": "churn_rate", "formatString": "0.0\"%\"", "lineageTag": "lt-ss-chrate", "summarizeBy": "average" },
+          { "name": "total_mrr", "dataType": "double", "sourceColumn": "total_mrr", "formatString": "$#,##0", "lineageTag": "lt-ss-tmrr", "summarizeBy": "sum" },
+          { "name": "lost_mrr", "dataType": "double", "sourceColumn": "lost_mrr", "formatString": "$#,##0", "lineageTag": "lt-ss-lmrr", "summarizeBy": "sum" },
+          { "name": "active_mrr", "dataType": "double", "sourceColumn": "active_mrr", "formatString": "$#,##0", "lineageTag": "lt-ss-amrr", "summarizeBy": "sum" }
+        ],
+        "partitions": [
+          {
+            "name": "summary_segment_churn",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\summary_segment_churn.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"plan_tier\", type text}, {\"company_size\", type text}, {\"industry\", type text}, {\"total_customers\", Int64.Type}, {\"churned\", Int64.Type}, {\"retained\", Int64.Type}, {\"churn_rate\", type number}, {\"total_mrr\", type number}, {\"lost_mrr\", type number}, {\"active_mrr\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "summary_plan_size",
+        "lineageTag": "lt-sum-plansize",
+        "columns": [
+          { "name": "plan_tier", "dataType": "string", "sourceColumn": "plan_tier", "lineageTag": "lt-sp-plan", "summarizeBy": "none" },
+          { "name": "company_size", "dataType": "string", "sourceColumn": "company_size", "lineageTag": "lt-sp-size", "summarizeBy": "none" },
+          { "name": "total_customers", "dataType": "int64", "sourceColumn": "total_customers", "lineageTag": "lt-sp-total", "summarizeBy": "sum" },
+          { "name": "churned", "dataType": "int64", "sourceColumn": "churned", "lineageTag": "lt-sp-churned", "summarizeBy": "sum" },
+          { "name": "churn_rate", "dataType": "double", "sourceColumn": "churn_rate", "formatString": "0.0\"%\"", "lineageTag": "lt-sp-chrate", "summarizeBy": "average" },
+          { "name": "lost_mrr", "dataType": "double", "sourceColumn": "lost_mrr", "formatString": "$#,##0", "lineageTag": "lt-sp-lmrr", "summarizeBy": "sum" },
+          { "name": "avg_tenure", "dataType": "double", "sourceColumn": "avg_tenure", "formatString": "0.0", "lineageTag": "lt-sp-tenure", "summarizeBy": "average" }
+        ],
+        "partitions": [
+          {
+            "name": "summary_plan_size",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\summary_plan_size.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"plan_tier\", type text}, {\"company_size\", type text}, {\"total_customers\", Int64.Type}, {\"churned\", Int64.Type}, {\"churn_rate\", type number}, {\"lost_mrr\", type number}, {\"avg_tenure\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "summary_churn_reasons",
+        "lineageTag": "lt-sum-reasons",
+        "columns": [
+          { "name": "churn_reason", "dataType": "string", "sourceColumn": "churn_reason", "lineageTag": "lt-sr-reason", "summarizeBy": "none" },
+          { "name": "plan_tier", "dataType": "string", "sourceColumn": "plan_tier", "lineageTag": "lt-sr-plan", "summarizeBy": "none" },
+          { "name": "customers", "dataType": "int64", "sourceColumn": "customers", "lineageTag": "lt-sr-custs", "summarizeBy": "sum" },
+          { "name": "total_lost_mrr", "dataType": "double", "sourceColumn": "total_lost_mrr", "formatString": "$#,##0", "lineageTag": "lt-sr-lmrr", "summarizeBy": "sum" },
+          { "name": "avg_revenue", "dataType": "double", "sourceColumn": "avg_revenue", "formatString": "$#,##0", "lineageTag": "lt-sr-avgrev", "summarizeBy": "average" }
+        ],
+        "partitions": [
+          {
+            "name": "summary_churn_reasons",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\summary_churn_reasons.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"churn_reason\", type text}, {\"plan_tier\", type text}, {\"customers\", Int64.Type}, {\"total_lost_mrr\", type number}, {\"avg_revenue\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "summary_behavioral",
+        "lineageTag": "lt-sum-behavioral",
+        "columns": [
+          { "name": "churn_status", "dataType": "string", "sourceColumn": "churn_status", "lineageTag": "lt-sb-status", "summarizeBy": "none" },
+          { "name": "avg_logins", "dataType": "double", "sourceColumn": "avg_logins", "formatString": "0.0", "lineageTag": "lt-sb-logins", "summarizeBy": "average" },
+          { "name": "avg_features", "dataType": "double", "sourceColumn": "avg_features", "formatString": "0.0", "lineageTag": "lt-sb-features", "summarizeBy": "average" },
+          { "name": "avg_storage_gb", "dataType": "double", "sourceColumn": "avg_storage_gb", "formatString": "0.0", "lineageTag": "lt-sb-storage", "summarizeBy": "average" },
+          { "name": "avg_files_uploaded", "dataType": "double", "sourceColumn": "avg_files_uploaded", "formatString": "0.0", "lineageTag": "lt-sb-files", "summarizeBy": "average" },
+          { "name": "avg_api_calls", "dataType": "double", "sourceColumn": "avg_api_calls", "formatString": "0.0", "lineageTag": "lt-sb-api", "summarizeBy": "average" },
+          { "name": "avg_tickets", "dataType": "double", "sourceColumn": "avg_tickets", "formatString": "0.0", "lineageTag": "lt-sb-tickets", "summarizeBy": "average" },
+          { "name": "avg_high_pri_tickets", "dataType": "double", "sourceColumn": "avg_high_pri_tickets", "formatString": "0.0", "lineageTag": "lt-sb-hipri", "summarizeBy": "average" },
+          { "name": "avg_satisfaction", "dataType": "double", "sourceColumn": "avg_satisfaction", "formatString": "0.00", "lineageTag": "lt-sb-csat", "summarizeBy": "average" },
+          { "name": "avg_tenure", "dataType": "double", "sourceColumn": "avg_tenure", "formatString": "0.0", "lineageTag": "lt-sb-tenure", "summarizeBy": "average" }
+        ],
+        "partitions": [
+          {
+            "name": "summary_behavioral",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\Users\\bruno\\Documents\\analytics-portfolio\\powerbi\\data\\summary_behavioral.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"churn_status\", type text}, {\"avg_logins\", type number}, {\"avg_features\", type number}, {\"avg_storage_gb\", type number}, {\"avg_files_uploaded\", type number}, {\"avg_api_calls\", type number}, {\"avg_tickets\", type number}, {\"avg_high_pri_tickets\", type number}, {\"avg_satisfaction\", type number}, {\"avg_tenure\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "lineageTag": "lt-measures",
+        "isHidden": false,
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "MeasuresHelper",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "lt-mh-col",
+            "sourceColumn": "[MeasuresHelper]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ROW(\"MeasuresHelper\", 0)"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Customers",
+            "expression": "DISTINCTCOUNT(dim_customers[customer_id])",
+            "formatString": "#,##0",
+            "lineageTag": "lt-m-totalcust"
+          },
+          {
+            "name": "Active Customers",
+            "expression": "CALCULATE(DISTINCTCOUNT(dim_customers[customer_id]), dim_customers[churn_status] = \"Active\")",
+            "formatString": "#,##0",
+            "lineageTag": "lt-m-activecust"
+          },
+          {
+            "name": "Churned Customers",
+            "expression": "CALCULATE(DISTINCTCOUNT(dim_customers[customer_id]), dim_customers[churn_status] = \"Churned\")",
+            "formatString": "#,##0",
+            "lineageTag": "lt-m-churnedcust"
+          },
+          {
+            "name": "Overall Churn Rate",
+            "expression": "DIVIDE([Churned Customers], [Total Customers], 0)",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "lt-m-churnrate"
+          },
+          {
+            "name": "Active MRR",
+            "expression": "CALCULATE(SUM(dim_customers[monthly_revenue]), dim_customers[churn_status] = \"Active\")",
+            "formatString": "$#,##0",
+            "lineageTag": "lt-m-activemrr"
+          },
+          {
+            "name": "Lost MRR",
+            "expression": "CALCULATE(SUM(dim_customers[monthly_revenue]), dim_customers[churn_status] = \"Churned\")",
+            "formatString": "$#,##0",
+            "lineageTag": "lt-m-lostmrr"
+          },
+          {
+            "name": "Avg CLV",
+            "expression": "AVERAGEX(dim_customers, dim_customers[monthly_revenue] * dim_customers[tenure_months])",
+            "formatString": "$#,##0",
+            "lineageTag": "lt-m-avgclv"
+          },
+          {
+            "name": "Avg Monthly Logins",
+            "expression": "AVERAGE(fact_activity[logins])",
+            "formatString": "0.0",
+            "lineageTag": "lt-m-avglogins"
+          },
+          {
+            "name": "Avg Features Used",
+            "expression": "AVERAGE(fact_activity[features_used])",
+            "formatString": "0.0",
+            "lineageTag": "lt-m-avgfeatures"
+          },
+          {
+            "name": "Avg Engagement Score",
+            "expression": "AVERAGE(fact_activity[engagement_score])",
+            "formatString": "0.0",
+            "lineageTag": "lt-m-avgengscore"
+          },
+          {
+            "name": "Low Engagement Customers",
+            "expression": "CALCULATE(DISTINCTCOUNT(fact_activity[customer_id]), fact_activity[engagement_level] = \"Low\")",
+            "formatString": "#,##0",
+            "lineageTag": "lt-m-loweng"
+          },
+          {
+            "name": "Total Tickets",
+            "expression": "COUNTROWS(fact_tickets)",
+            "formatString": "#,##0",
+            "lineageTag": "lt-m-totaltickets"
+          },
+          {
+            "name": "High Priority Ticket %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(fact_tickets), fact_tickets[is_high_priority] = 1), COUNTROWS(fact_tickets), 0)",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "lt-m-hipripct"
+          },
+          {
+            "name": "Avg Resolution Hours",
+            "expression": "AVERAGE(fact_tickets[resolution_hours])",
+            "formatString": "0.0",
+            "lineageTag": "lt-m-avgreshrs"
+          },
+          {
+            "name": "Avg CSAT",
+            "expression": "AVERAGE(fact_tickets[satisfaction_score])",
+            "formatString": "0.00",
+            "lineageTag": "lt-m-avgcsat"
+          },
+          {
+            "name": "SLA Met Rate",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(fact_tickets), fact_tickets[sla_met] = 1), COUNTROWS(fact_tickets), 0)",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "lt-m-slarate"
+          },
+          {
+            "name": "Total MRR",
+            "expression": "SUM(dim_customers[monthly_revenue])",
+            "formatString": "$#,##0",
+            "lineageTag": "lt-m-totalmrr"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel-activity-customer",
+        "fromTable": "fact_activity",
+        "fromColumn": "customer_id",
+        "toTable": "dim_customers",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "rel-activity-date",
+        "fromTable": "fact_activity",
+        "fromColumn": "month",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "rel-tickets-customer",
+        "fromTable": "fact_tickets",
+        "fromColumn": "customer_id",
+        "toTable": "dim_customers",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "rel-tickets-date",
+        "fromTable": "fact_tickets",
+        "fromColumn": "created_date",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "rel-monthly-date",
+        "fromTable": "summary_monthly_kpis",
+        "fromColumn": "month_date",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.137.0.0 (24.11)"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"dim_date\",\"dim_customers\",\"fact_activity\",\"fact_tickets\",\"summary_monthly_kpis\",\"summary_segment_churn\",\"summary_plan_size\",\"summary_churn_reasons\",\"summary_behavioral\"]"
+      }
+    ]
+  }
+}

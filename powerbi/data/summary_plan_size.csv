@@ -1,0 +1,10 @@
+"plan_tier","company_size","total_customers","churned","churn_rate","lost_mrr","avg_tenure"
+"Basic","Large (51-200)",55,23,41.8,667,11
+"Basic","Medium (11-50)",174,103,59.2,2987,7.3
+"Basic","Small (1-10)",528,330,62.5,9570,6.1
+"Enterprise","Large (51-200)",181,41,22.7,8159,8.9
+"Enterprise","Medium (11-50)",184,40,21.7,7960,9.4
+"Enterprise","Small (1-10)",120,43,35.8,8557,9.2
+"Professional","Large (51-200)",139,26,18.7,2054,9.5
+"Professional","Medium (11-50)",329,117,35.6,9243,9.6
+"Professional","Small (1-10)",290,140,48.3,11060,7.7

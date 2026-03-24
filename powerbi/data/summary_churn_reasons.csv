@@ -1,0 +1,16 @@
+"churn_reason","plan_tier","customers","total_lost_mrr","avg_revenue"
+"competitor","Basic",98,2842,29
+"competitor","Enterprise",28,5572,199
+"competitor","Professional",88,6952,79
+"missing_features","Basic",59,1711,29
+"missing_features","Enterprise",36,7164,199
+"missing_features","Professional",52,4108,79
+"no_longer_needed","Basic",80,2320,29
+"no_longer_needed","Enterprise",11,2189,199
+"no_longer_needed","Professional",40,3160,79
+"poor_support","Basic",74,2146,29
+"poor_support","Enterprise",37,7363,199
+"poor_support","Professional",54,4266,79
+"price","Basic",145,4205,29
+"price","Enterprise",12,2388,199
+"price","Professional",49,3871,79

@@ -1,0 +1,41 @@
+{
+  "config": "{\"version\":\"5.53\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.53\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"slowDataSourceSettings\":{\"isCrossHighlightingDisabled\":false,\"isSlicerSelectionsButtonEnabled\":false,\"isFilterSelectionsButtonEnabled\":false,\"isFieldWellButtonEnabled\":false,\"isApplyAllButtonEnabled\":false}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ExecutiveOverview",
+      "displayName": "Executive Overview",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"width\":1280,\"height\":720}}],\"name\":\"ExecutiveOverview\"}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "EngagementAnalysis",
+      "displayName": "Engagement Analysis",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [],
+      "config": "{\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"width\":1280,\"height\":720}}],\"name\":\"EngagementAnalysis\"}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "SupportInsights",
+      "displayName": "Support & Insights",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [],
+      "config": "{\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"width\":1280,\"height\":720}}],\"name\":\"SupportInsights\"}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "publicCustomVisuals": []
+}
